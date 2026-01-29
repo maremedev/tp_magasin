@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Liste des produits</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+.rupture { background: #ffdddd; color: red; font-weight: bold; }
+.btn { padding: 5px 10px; border-radius: 4px; color: white; text-decoration: none; }
+.btn-edit { background: orange; }
+.btn-del { background: red; }
+.btn-disabled { background: gray; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Liste des produits</h2>
+
+<table>
+<tr>
+  <th>ID</th>
+  <th>Nom</th>
+  <th>Prix (FCFA)</th>
+  <th>Quantité</th>
+  <th>Catégorie</th>
+  <th>Actions</th>
+</tr>
+
+<% produits.forEach(p => { %>
+<tr class="<%= p.quantite === 0 ? 'rupture' : '' %>">
+  <td><%= p.id %></td>
+  <td><%= p.nom %></td>
+  <td><%= p.prix.toLocaleString() %></td>
+  <td><%= p.quantite %></td>
+  <td><%= p.categorie %></td>
+  <td>
+    <a class="btn btn-edit" href="/modifier/<%= p.id %>">Modifier</a>
+    <a class="btn btn-edit" href="/vendre/<%= p.id %>">Vendre</a>
+
+
+    <% if (p.quantite === 0) { %>
+      <form action="/produits/<%= p.id %>/supprimer" method="POST" style="display:inline">
+        <button class="btn btn-del">Supprimer</button>
+      </form>
+    <% } else { %>
+      <span class="btn btn-disabled">🔒</span>
+    <% } %>
+  </td>
+</tr>
+<% }) %>
+
+</table>
+
+</body>
+</html>

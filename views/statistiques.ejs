@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Statistiques</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.card { padding: 15px; margin: 10px; border-radius: 6px; color: white; display: inline-block; width: 220px; }
+.c1 { background: #3498db; }
+.c2 { background: #2ecc71; }
+.c3 { background: #e67e22; }
+.c4 { background: #9b59b6; }
+.c5 { background: #e74c3c; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Statistiques du magasin</h2>
+
+<div class="card c1">Total produits<br><strong><%= stats.total %></strong></div>
+<div class="card c2"> Articles en stock<br><strong><%= stats.stock %></strong></div>
+<div class="card c3">Valeur stock<br><strong><%= stats.valeur %> FCFA</strong></div>
+<div class="card c4">Prix moyen<br><strong><%= stats.moyen %> FCFA</strong></div>
+<div class="card c5"> Rupture stock<br><strong><%= stats.rupture %></strong></div>
+
+</body>
+</html>

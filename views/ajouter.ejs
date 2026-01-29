@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ajouter produit</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+nav a { margin-right: 15px; }
+.error { color: red; }
+input, select { margin-bottom: 10px; width: 100%; padding: 6px; }
+button { background: green; color: white; padding: 8px; border: none; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Ajouter un produit</h2>
+
+<% if (erreur) { %>
+<p class="error"><%= erreur %></p>
+<% } %>
+
+<form method="POST" action="/produits">
+  <input type="text" name="nom" placeholder="Nom" value="<%= valeurs.nom || '' %>">
+  <input type="number" name="prix" placeholder="Prix FCFA" value="<%= valeurs.prix || '' %>">
+  <input type="number" name="quantite" placeholder="Quantité" value="<%= valeurs.quantite || '' %>">
+
+  <select name="categorie">
+    <option value="">-- Catégorie --</option>
+    <option <%= valeurs.categorie==='Fourniture'?'selected':'' %>>Fourniture</option>
+    <option <%= valeurs.categorie==='Accessoire'?'selected':'' %>>Accessoire</option>
+    <option <%= valeurs.categorie==='Électronique'?'selected':'' %>>Électronique</option>
+    <option <%= valeurs.categorie==='Autre'?'selected':'' %>>Autre</option>
+  </select>
+
+  <button>Ajouter</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Recherche</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 6px; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Recherche de produits</h2>
+
+<form method="GET">
+  <select name="categorie">
+    <option value="">Toutes catégories</option>
+    <option>Fourniture</option>
+    <option>Accessoire</option>
+    <option>Électronique</option>
+  </select>
+
+  <input type="number" name="min" placeholder="Prix min">
+  <input type="number" name="max" placeholder="Prix max">
+
+  <label>
+    <input type="checkbox" name="stock"> En stock
+  </label>
+
+  <button>Rechercher</button>
+  <a href="/recherche">Réinitialiser</a>
+</form>
+
+<p><strong><%= produits.length %></strong> résultat(s)</p>
+
+<table>
+<tr><th>Nom</th><th>Prix</th><th>Quantité</th><th>Catégorie</th></tr>
+<% produits.forEach(p => { %>
+<tr>
+  <td><%= p.nom %></td>
+  <td><%= p.prix %> FCFA</td>
+  <td><%= p.quantite %></td>
+  <td><%= p.categorie %></td>
+</tr>
+<% }) %>
+</table>
+
+</body>
+</html>

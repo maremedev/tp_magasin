@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vente</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.error { color: red; }
+button { background: green; color: white; padding: 8px; border: none; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Vente du produit : <%= produit.nom %></h2>
+<p>Stock disponible : <strong><%= produit.quantite %></strong></p>
+
+<% if (erreur) { %>
+<p class="error"><%= erreur %></p>
+<% } %>
+
+<form method="POST" action="/vendre/<%= produit.id %>">
+  <input type="number" name="quantite_vendue" min="1" required>
+  <button>Valider la vente</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Modifier produit</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+input, select { width: 100%; padding: 6px; margin-bottom: 10px; }
+button { background: orange; color: white; padding: 8px; border: none; }
+</style>
+</head>
+<body>
+
+<%- nav %>
+
+<h2>Modifier le produit (ID : <%= produit.id %>)</h2>
+
+<form method="POST" action="/produits/<%= produit.id %>/modifier">
+  <input type="text" name="nom" value="<%= produit.nom %>">
+  <input type="number" name="prix" value="<%= produit.prix %>">
+  <input type="number" name="quantite" value="<%= produit.quantite %>">
+
+  <select name="categorie">
+    <option <%= produit.categorie==='Fourniture'?'selected':'' %>>Fourniture</option>
+    <option <%= produit.categorie==='Accessoire'?'selected':'' %>>Accessoire</option>
+    <option <%= produit.categorie==='Électronique'?'selected':'' %>>Électronique</option>
+    <option <%= produit.categorie==='Autre'?'selected':'' %>>Autre</option>
+  </select>
+
+  <button>Modifier</button>
+</form>
+
+</body>
+</html>
